@@ -141,3 +141,9 @@ Builds/
 
 .utmp/
 *.slnx
+.DS_Store
+Builds/
+
+# Firebase config (contains API key - never commit)
+Assets/MOVO/Resources/firebase-config.json
+Assets/MOVO/Resources/firebase-config.json.meta

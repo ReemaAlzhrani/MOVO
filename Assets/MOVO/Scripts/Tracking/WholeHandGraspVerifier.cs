@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.XR.Hands;
 using UnityEngine.XR.Hands.Gestures;
 
-namespace Movo.Movement
+namespace Movo.Tracking
 {
     // Whole-hand grasp = index, middle, ring and little fingers all curled.
     // Uses XR Hands (Unity MR template):
