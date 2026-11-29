@@ -1,6 +1,6 @@
 #if UNITY_EDITOR
 using Movo.Gameplay;
-using Movo.Movement;
+using Movo.Tracking;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -17,7 +17,7 @@ namespace Movo.EditorTools
     public static class MovoSceneBuilder
     {
         private const float TableHeight = 0.72f;   // metres from the floor; adjust to the real table
-        private const string HandShapePath = "Assets/HandShapes/WholeHandGrasp.asset";
+        private const string HandShapePath = "Assets/MOVO/HandShapes/WholeHandGrasp.asset";
 
         [MenuItem("MOVO/Build Apple Picking Scene")]
         public static void Build()
@@ -84,7 +84,6 @@ namespace Movo.EditorTools
             // --- MovoTask with all scripts wired ---
             var taskGo = new GameObject("MovoTask");
             var verifier = taskGo.AddComponent<WholeHandGraspVerifier>();
-            var recorder = taskGo.AddComponent<SessionRecorder>();
             var task = taskGo.AddComponent<BringToTargetTask>();
             var runner = taskGo.AddComponent<PrototypeSessionRunner>();
 
@@ -95,9 +94,6 @@ namespace Movo.EditorTools
             Set(task, "spawnPoint", spawn.transform);
             Set(task, "target", target);
             Set(task, "verifierBehaviour", verifier);
-            Set(task, "recorder", recorder);
-
-            Set(runner, "recorder", recorder);
             Set(runner, "task", task);
 
             AssetDatabase.SaveAssets();

@@ -1,4 +1,4 @@
-namespace Movo.Movement
+namespace Movo.Tracking
 {
     // One implementation per target movement (whole-hand grasp, pincer, wrist rotation, finger extension).
     // Read once per frame while the object is carried.
