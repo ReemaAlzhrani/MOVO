@@ -14,5 +14,18 @@ namespace Movo.Data
         public SessionStatus Status { get; set; } = SessionStatus.NotStarted;
 
         public List<ExerciseTask> Tasks { get; set; } = new List<ExerciseTask>();
+
+        public void Start(DateTime? at = null)
+        {
+            StartTime = at ?? DateTime.UtcNow;
+            Status = SessionStatus.Active;
+        }
+
+        public void End(DateTime? at = null)
+        {
+            EndTime = at ?? DateTime.UtcNow;
+            Status = SessionStatus.Ended;
+        }
     }
+    
 }
