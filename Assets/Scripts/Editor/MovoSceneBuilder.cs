@@ -22,8 +22,16 @@ namespace Movo.EditorTools
         [MenuItem("MOVO/Build Apple Picking Scene")]
         public static void Build()
         {
-            // --- Requirements from the manual steps ---
-            var handEvents = Object.FindFirstObjectByType<XRHandTrackingEvents>();
+           // The scene has left and right hand events: pick the right hand explicitly
+            XRHandTrackingEvents handEvents = null;
+            foreach (var events in Object.FindObjectsByType<XRHandTrackingEvents>(FindObjectsSortMode.None))
+            {
+                if (events.handedness == Handedness.Right)
+                {
+                    handEvents = events;
+                    break;
+                }
+            }
             if (handEvents == null)
             {
                 EditorUtility.DisplayDialog("MOVO", "No XR Hand Tracking Events found in the scene (RightHandEvents).", "OK");
