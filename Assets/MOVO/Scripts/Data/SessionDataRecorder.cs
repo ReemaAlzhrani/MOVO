@@ -1,16 +1,20 @@
 using System;
+using UnityEngine;
 
 namespace Movo.Data
 {
     public class SessionDataRecorder
     {
         private readonly LocalSessionStore store;
+        private readonly SessionSyncService sync;
 
         public Session CurrentSession { get; private set; }
 
-        public SessionDataRecorder(LocalSessionStore store)
+        // sync is optional: without it, sessions are only saved locally
+        public SessionDataRecorder(LocalSessionStore store, SessionSyncService sync = null)
         {
             this.store = store;
+            this.sync = sync;
         }
 
         // Begin recording a session created by the game controller
@@ -42,11 +46,12 @@ namespace Movo.Data
             store.Save(CurrentSession);
         }
 
-        // syncToCloud: save the final state locally, then upload (upload added in B6)
-        public void SyncToCloud(Session session)
+        // syncToCloud: save the final state locally, then upload all pending sessions
+        public async Awaitable SyncToCloud(Session session)
         {
             store.Save(session);
-            // B6: upload, then store.MarkSynced(session.SessionId)
+            if (sync != null)
+                await sync.SyncPendingAsync();
         }
 
         private void RequireSession()

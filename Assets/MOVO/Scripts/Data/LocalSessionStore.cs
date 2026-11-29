@@ -9,6 +9,7 @@ namespace Movo.Data
     {
         private readonly string pendingDir;
         private readonly string syncedDir;
+        private readonly string invalidDir;
 
         // Default: the app's persistent folder on the headset
         public LocalSessionStore()
@@ -21,6 +22,9 @@ namespace Movo.Data
             syncedDir = Path.Combine(rootDir, "synced");
             Directory.CreateDirectory(pendingDir);
             Directory.CreateDirectory(syncedDir);
+
+            invalidDir = Path.Combine(rootDir, "invalid");
+            Directory.CreateDirectory(invalidDir);
         }
 
         // storeLocally: safe write (temp file, then replace)
@@ -53,10 +57,15 @@ namespace Movo.Data
         }
 
         // Called after a successful upload
-        public void MarkSynced(string sessionId)
+        public void MarkSynced(string sessionId) => MoveFromPending(sessionId, syncedDir);
+
+        // Called when a session fails validation: kept for review, never uploaded
+        public void MarkInvalid(string sessionId) => MoveFromPending(sessionId, invalidDir);
+
+        private void MoveFromPending(string sessionId, string targetDir)
         {
             string from = Path.Combine(pendingDir, sessionId + ".json");
-            string to = Path.Combine(syncedDir, sessionId + ".json");
+            string to = Path.Combine(targetDir, sessionId + ".json");
             if (File.Exists(to)) File.Delete(to);
             File.Move(from, to);
         }
