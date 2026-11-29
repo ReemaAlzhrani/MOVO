@@ -4,7 +4,8 @@
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "Movo.Data"
+        "Movo.Data",
+        "Movo.Tracking"
     ],
     "includePlatforms": [
         "Editor"
