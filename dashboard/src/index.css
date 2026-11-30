@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+
+/* MOVO brand colors (from the visual identity) */
+:root {
+  --movo-yellow: #FFD332;
+  --navy: #273287;
+  --dark-blue: #181A4D;
+  --cream: #F9F3DB;
+  --light-blue: #A8C8F0;
+  --white: #FFFFFF;
+  --grey: #8A8FA8;
+  --divider: #E6E8F0;
+
+  /* Brand fonts: Miox for headings, Goji for body.
+     Nunito is used until the font files are added. */
+  --font-heading: 'Miox', 'Nunito', sans-serif;
+  --font-body: 'Goji', 'Nunito', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  color: var(--navy);
+  margin: 0;
+}
