@@ -20,6 +20,13 @@ namespace Movo.Gameplay
 
             var store = new LocalSessionStore();
             var sync = new SessionSyncService(store, new FirestoreUploader(FirebaseConfig.Load()));
+
+            // 1) Close sessions left unfinished by a previous run (BEFORE the new session starts)
+            SessionRecovery.RecoverUnfinished(store);
+
+            // 2) Retry uploads left pending from earlier runs, in the background
+            Upload(sync);
+
             var recorder = new SessionDataRecorder(store, sync);
 
             var session = new Session
@@ -42,6 +49,13 @@ namespace Movo.Gameplay
         {
             await recorder.SyncToCloud(session);
             Debug.Log("[MOVO] Session ended; local save and upload finished.");
+        }
+        
+        // Startup retry: uploads anything still pending from earlier sessions
+        private async void Upload(SessionSyncService sync)
+        {
+            int count = await sync.SyncPendingAsync();
+            if (count > 0) Debug.Log($"[MOVO] Uploaded {count} pending session(s) from earlier runs.");
         }
     }
 }

@@ -24,7 +24,7 @@ namespace Movo.EditorTools
         {
            // The scene has left and right hand events: pick the right hand explicitly
             XRHandTrackingEvents handEvents = null;
-            foreach (var events in Object.FindObjectsByType<XRHandTrackingEvents>(FindObjectsSortMode.None))
+            foreach (var events in Object.FindObjectsByType<XRHandTrackingEvents>())
             {
                 if (events.handedness == Handedness.Right)
                 {
