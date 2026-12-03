@@ -1026,8 +1026,8 @@
                 {
                     "name": "",
                     "id": "3bbf9f24-2edd-41b9-8456-683298f1e58c",
-                    "path": "<HandInteraction>{LeftHand}/graspFirm",
-                    "interactions": "",
+                    "path": "<HandInteraction>{LeftHand}/graspValue",
+                    "interactions": "Press(pressPoint=0.3,behavior=2)",
                     "processors": "",
                     "groups": "",
                     "action": "Select",
@@ -1081,8 +1081,8 @@
                 {
                     "name": "",
                     "id": "7fa12256-8331-468c-9951-60255e867cd6",
-                    "path": "<XRHandDevice>{LeftHand}/graspFirm",
-                    "interactions": "",
+                    "path": "<XRHandDevice>{LeftHand}/graspValue",
+                    "interactions": "Press(pressPoint=0.3,behavior=2)",
                     "processors": "",
                     "groups": "",
                     "action": "Select",
@@ -2207,8 +2207,8 @@
                 {
                     "name": "",
                     "id": "1fe3ab58-51f3-4274-995c-176ac72d9610",
-                    "path": "<HandInteraction>{RightHand}/graspFirm",
-                    "interactions": "",
+                    "path": "<HandInteraction>{RightHand}/graspValue",
+                    "interactions": "Press(pressPoint=0.3,behavior=2)",
                     "processors": "",
                     "groups": "",
                     "action": "Select",
@@ -2273,8 +2273,8 @@
                 {
                     "name": "",
                     "id": "ffad08e7-8ce9-47a3-b22c-a5295117a45a",
-                    "path": "<XRHandDevice>{RightHand}/graspFirm",
-                    "interactions": "",
+                    "path": "<XRHandDevice>{RightHand}/graspValue",
+                    "interactions": "Press(pressPoint=0.3,behavior=2)",
                     "processors": "",
                     "groups": "",
                     "action": "Select",
