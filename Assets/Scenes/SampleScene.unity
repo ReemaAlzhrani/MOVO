@@ -1467,6 +1467,7 @@ GameObject:
   - component: {fileID: 987347713}
   - component: {fileID: 987347712}
   - component: {fileID: 987347711}
+  - component: {fileID: 987347715}
   m_Layer: 0
   m_Name: MovoTask
   m_TagString: Untagged
@@ -1509,7 +1510,7 @@ MonoBehaviour:
   settleDelaySec: 1
   objectSpacing: 0.15
   noiseToleranceSec: 0.15
-  movementCorrectThreshold: 0.7
+  movementCorrectThreshold: 0.6
   objectPrefab: {fileID: 4476479560096230321, guid: e92942a2bcdd8498188439aff240ae48, type: 3}
   spawnPoint: {fileID: 411547984}
   target: {fileID: 1927697363}
@@ -1543,6 +1544,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &987347715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 987347710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41f940e4a7916492ca8a0be5dd3ce955, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Movo.Gameplay.PassthroughOnStart
 --- !u!1 &1069081909
 GameObject:
   m_ObjectHideFlags: 0
