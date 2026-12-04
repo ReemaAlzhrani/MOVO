@@ -1,6 +1,6 @@
 // Reads session data from Firestore (read-only) and returns it in the same
 // nested shape as the Data Contract payload: sessions -> tasks -> attempts.
-import { collection, getDocs } from 'firebase/firestore'
+import { collection, getDocsFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
 import mockSessions from './mockSessions.json'
 
@@ -20,8 +20,10 @@ function withIsoTimes(record) {
   return copy
 }
 
+// Reads from the server only, so a lost connection shows an error
+// instead of an empty list from the local cache.
 async function readCollection(name) {
-  const snapshot = await getDocs(collection(db, name))
+  const snapshot = await getDocsFromServer(collection(db, name))
   return snapshot.docs.map((doc) => withIsoTimes(doc.data()))
 }
 
